@@ -57,7 +57,10 @@
 ## 目录
 
 ```
-docs/    Umbrella_PV_方案_v2_实测校正版.md   完整交付方案（14 镜分镜表 / Remotion 规格 / 4 个提示词模块）
+docs/    Umbrella_PV_方案_v2_实测校正版.md   完整交付方案（14 镜分镜表 / Remotion 规格）
+         Prompt_v3_WebGL作品级动态规格.md    v3 提示词：WebGL 硬约束 + 逐镜头动态清单 + 量化验收
+reference/
+         threejs-water-stage/                参考实现：真实反射水面 + 四层粒子 + 后处理链（可运行）
 charts/  umbrella_final_map.png             终版能量与结构总图
          umbrella_structure_v3.png          段落边界 + 节拍网格
          umbrella_energy_v2.png             波形 + 6 频段 + RMS 三视图
@@ -87,6 +90,22 @@ audio/   Ember Island&Matte - Umbrella.mp3  源音频（320kbps / 285.68s / 10.9
 ```
 https://github.com/yht-cdd/umbrella-pv-storyboard/raw/main/audio/Ember%20Island%26Matte%20-%20Umbrella.mp3
 ```
+
+## 为什么需要 v3 提示词
+
+v2 方案里的提示词只描述了「画面长什么样」，结果生成出来是**一个静帧 + 切字幕**：水面像贴图、雨像贴图、相机不动。
+
+v3 把问题拆成 5 条根因并给出硬约束：
+
+| 问题 | 根因 | v3 的解法 |
+|---|---|---|
+| 画面不动 | 只写静态构图 | 每个镜头强制规定相机轨迹，禁止 >2s 静止 |
+| 水面假 | 自写 ShaderMaterial 平面，没有真实反射 | 必须用 `Water`/`Reflector` 真实平面反射 + 5 阶程序化法线 |
+| 雨假 | 单层同速 InstancedMesh | 三层视差 + 风场 + 落水涟漪反馈，GPU 顶点驱动 |
+| 画面平淡 | 没有后处理 | EffectComposer + Bloom + 自定义 Grade（色散/色调/暗角/颗粒） |
+| 只有字幕在动 | 分镜表只写文字动效 | 每镜头必须填满「相机/粒子/材质光照/后处理」四格 |
+
+配套的 `reference/threejs-water-stage/` 是一份可运行的 Three.js 场景，把上面三件最难的事（反射水面、四层粒子、后处理链）做成了可复用代码。
 
 ## 复现
 
