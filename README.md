@@ -1,0 +1,96 @@
+# Umbrella 3D 动态歌词 PV · 音频实测与分镜方案
+
+《Umbrella (Ember Island & Matte Remix)》的音频结构分析 + 3D 动态歌词 PV 交付方案。
+
+方案不是凭感觉写的：所有时间码、BPM、镜头边界都由原始 320kbps 音频逐帧测量得出，并附可复现的分析脚本。
+
+## 一句话结论
+
+原方案把这首歌当成 **140 BPM / 4:51.43 / Drop 在 102.86s 和 236.57s**，实测是 **79 BPM / 4:45.68 / Drop 在 79.45s 和 200.65s**，而且**两个 drop 都是纯器乐段，完全没有歌词**。
+
+## 实测数据
+
+| 项目 | 原方案 | 实测 |
+|---|---|---|
+| 文件 | — | MP3 320kbps / 44.1kHz / 立体声 / 11.43 MB |
+| 总时长 | 04:51.43 | **04:45.68（285.68s）** |
+| 有效音乐 | — | 0–281.75s，之后 3.93s 静音尾 |
+| BPM | 140.0 | **79.0（double-time 158）** |
+| 1 小节 | 1.714s / 102.86f | **3.038s / 182.28f @60fps** |
+| 总帧数 | 17,486 | **17,141**（音乐 16,905 + 静音 236） |
+| Drop 1 | 102.86s | **79.45s**（27.74s，无歌词） |
+| Drop 2 | 236.57s | **200.65s**（53.74s，无歌词） |
+| 峰值 / 平均 RMS | — | -2.89 dBFS / -15.97 dB |
+
+### 频段功率占比
+
+```
+20–85Hz    29.4%   ← 视觉主驱动
+85–250Hz   13.7%
+250–800Hz  40.4%   ← 人声主体
+800–2.5k   11.8%
+2.5–6k      2.8%
+6–16k       2.0%   ← 原方案打算用它驱动闪白，实际几乎没信号
+```
+
+低频（20–250Hz）合计 43.1%，高频总量只有 4.8%。用 6–14kHz 做主要动效触发器在这首歌上必然失效。
+
+### 结构
+
+```
+00:00.00  静音头
+00:03.00  Intro
+00:11.42  Verse 1
+00:36.62  Chorus 1 + build
+01:19.45  DROP 1      27.74s  纯器乐
+01:47.19  Chorus 2
+02:13.32  Verse 2
+02:36.48  Chorus 3 + build
+03:20.65  DROP 2      53.74s  纯器乐
+04:14.39  Outro vocal
+04:31.81  Outro ambient
+04:41.75  静音尾
+```
+
+全曲是 **121.5 秒严格循环（40 小节）**：两段高潮（71.5–134.75s / 192.25–256.25s）的 RMS、低频、高频统计值几乎完全相同，可以直接做镜像对称的视觉设计。
+
+## 目录
+
+```
+docs/    Umbrella_PV_方案_v2_实测校正版.md   完整交付方案（14 镜分镜表 / Remotion 规格 / 4 个提示词模块）
+charts/  umbrella_final_map.png             终版能量与结构总图
+         umbrella_structure_v3.png          段落边界 + 节拍网格
+         umbrella_energy_v2.png             波形 + 6 频段 + RMS 三视图
+         umbrella_bandshare.png             频段功率占比
+data/    umbrella_structure_final.json      结构表（可直接喂代码）
+         umbrella_envelope_60fps.json       17,141 帧 × 4 通道归一化包络
+         umbrella_report_v3.json            BPM 拟合 / 段落边界 / 每段能量
+         umbrella_report_v4.json            LRC 对齐逐行偏差
+lyrics/  umbrella.lrc                       行级歌词（onset 验证通过，中位偏差 0.068s）
+         umbrella_enhanced.lrc              逐字歌词（自动派生，需人工抽检）
+scripts/ analyze_umbrella*.py               全部分析脚本
+```
+
+## 复现
+
+```bash
+# 1. 转单声道 32kHz wav
+ffmpeg -i "Umbrella.mp3" -ac 1 -ar 32000 -c:a pcm_s16le umbrella_32k_mono.wav
+
+# 2. 跑分析（需要 numpy + matplotlib）
+python scripts/analyze_umbrella_v3.py   # BPM 拟合 + 段落边界
+python scripts/analyze_umbrella_v4.py   # LRC 对齐验证
+python scripts/analyze_umbrella_v5.py   # 终版图 + 逐字 LRC 派生
+```
+
+`scripts/` 里的路径用的是本机绝对路径，搬到别的机器需要改 `WAV` / `OUT` 两个常量。
+
+## 已知限制
+
+- `umbrella_enhanced.lrc` 的逐字时间是按音节权重 + onset snap 自动推导的，衬词段（`Ella, ella, eh, eh, eh`）误差可能到 ±0.2s，进 Remotion 前建议抽检 10 行
+- S12（DROP 2，53.74s）的三幕划分是建议值，实际剪辑时可能需要按 4-Bar 乐句边界微调
+- BPM 79.0 由 121.5s 循环 / 40 小节反推，与 LRC 行网格拟合（81.0）和 onset 自相关（78.9）存在 ±2% 分歧，属正常范围；视觉动画建议以 LRC 行时间为准，节拍网格只用于 3D 相位
+
+## 免责
+
+本仓库只包含音频分析数据与方案文本，不含音频文件本身。歌曲版权归原作者及 remix 作者所有。

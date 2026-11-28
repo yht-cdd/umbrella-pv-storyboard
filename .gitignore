@@ -1,0 +1,18 @@
+# 音频与原始素材（版权）
+*.mp3
+*.wav
+*.flac
+*.m4a
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器的临时文件
+.vscode/
+.idea/
