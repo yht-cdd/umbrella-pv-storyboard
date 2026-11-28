@@ -9,8 +9,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 
-WAV = Path(r"D:\.AI视频模型\analysis\umbrella_32k_mono.wav")
-OUT = Path(r"D:\.AI视频模型\analysis")
+BASE = Path(__file__).resolve().parent.parent
+WAV = BASE / 'umbrella_32k_mono.wav'
+OUT = BASE / 'data'
+OUT.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
 with wave.open(str(WAV)) as w:

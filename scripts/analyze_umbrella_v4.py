@@ -8,8 +8,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-WAV = Path(r"D:\.AI视频模型\analysis\umbrella_32k_mono.wav")
-OUT = Path(r"D:\.AI视频模型\analysis")
+BASE = Path(__file__).resolve().parent.parent
+WAV = BASE / 'umbrella_32k_mono.wav'
+OUT = BASE / 'data'
+OUT.mkdir(parents=True, exist_ok=True)
 
 with wave.open(str(WAV)) as w:
     sr = w.getframerate()
@@ -52,7 +54,7 @@ peak_str = d[peaks]
 
 # ---- parse LRC ----
 lrc = []
-for line in (OUT / "umbrella.lrc").read_text(encoding="utf-8").splitlines():
+for line in (BASE / 'lyrics' / 'umbrella.lrc').read_text(encoding="utf-8").splitlines():
     m = re.match(r"\[(\d+):(\d+\.\d+)\](.*)", line.strip())
     if m:
         lrc.append({"t": int(m.group(1)) * 60 + float(m.group(2)), "text": m.group(3).strip()})

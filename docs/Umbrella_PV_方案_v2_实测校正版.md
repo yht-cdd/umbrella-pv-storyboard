@@ -1,8 +1,8 @@
 # 《Umbrella (Ember Island & Matte Remix)》3D 动态歌词 PV
 ## 实测校正版交付方案 v2
 
-> 数据源：`C:\Users\abc\Music\Ember Island&Matte - Umbrella.mp3`（11,430,410 bytes / MP3 320kbps / 44.1kHz / 立体声）
-> 分析产物目录：`D:\.AI视频模型\analysis\`
+> 数据源：本地 `Umbrella.mp3`（11,430,410 bytes / MP3 320kbps / 44.1kHz / 立体声）
+> 分析产物目录：仓库 `data/`、`charts/`、`lyrics/`
 > 分析时间：2026-11-28
 
 ---
@@ -116,11 +116,11 @@ BPM            = 79.0  (double-time 158)
 - **中位偏差 0.068s**，平均绝对偏差 0.334s，P90 0.759s，最大 1.016s
 - 结论：**行级时间可信，可直接作为歌词同步基准**
 
-文件：`D:\.AI视频模型\analysis\umbrella.lrc`
+文件：`umbrella.lrc`
 
 ### 4.2 逐字 LRC（自动派生，已生成）
 
-- 文件：`D:\.AI视频模型\analysis\umbrella_enhanced.lrc`
+- 文件：`umbrella_enhanced.lrc`
 - 规则：行起点用实测值；行内按音节权重分配，并对齐到 ±0.16s 内的人声 onset
 - **限制**：这是启发式结果，`(Ella, ella, eh, eh, eh)` 这类衬词的逐字时间误差可能达 ±0.2s
 - 交付前需要用人工抽检 10 行修正
@@ -169,7 +169,7 @@ const sub = envelope.sub[frame];
 const vocal = envelope.vocal[frame];
 ```
 
-已生成：`D:\.AI视频模型\analysis\umbrella_envelope_60fps.json`（17,141 帧 × 4 通道，含 rms/sub/vocal/high）
+已生成：`umbrella_envelope_60fps.json`（17,141 帧 × 4 通道，含 rms/sub/vocal/high）
 
 ### 5.3 状态机（按实测时间码）
 

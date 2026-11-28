@@ -83,7 +83,7 @@ python scripts/analyze_umbrella_v4.py   # LRC 对齐验证
 python scripts/analyze_umbrella_v5.py   # 终版图 + 逐字 LRC 派生
 ```
 
-`scripts/` 里的路径用的是本机绝对路径，搬到别的机器需要改 `WAV` / `OUT` 两个常量。
+`scripts/` 里的路径基于脚本自身位置推导（`BASE = 仓库根目录`），把转好的 `umbrella_32k_mono.wav` 放在仓库根目录即可直接运行，输出写入 `data/`。
 
 ## 已知限制
 

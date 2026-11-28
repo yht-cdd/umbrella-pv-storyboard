@@ -8,8 +8,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-WAV = Path(r"D:\.AI视频模型\analysis\umbrella_32k_mono.wav")
-OUT = Path(r"D:\.AI视频模型\analysis")
+BASE = Path(__file__).resolve().parent.parent
+WAV = BASE / 'umbrella_32k_mono.wav'
+OUT = BASE / 'data'
+OUT.mkdir(parents=True, exist_ok=True)
 BPM = 79.0
 BAR = 4 * 60.0 / BPM          # 3.03797 s
 BEAT = 60.0 / BPM             # 0.75949 s
@@ -44,7 +46,7 @@ air = pw[:, bm(6000, 16000)].sum(1)
 vocal = pw[:, bm(700, 4500)].sum(1)
 
 lrc = []
-for line in (OUT / "umbrella.lrc").read_text(encoding="utf-8").splitlines():
+for line in (BASE / 'lyrics' / 'umbrella.lrc').read_text(encoding="utf-8").splitlines():
     m = re.match(r"\[(\d+):(\d+\.\d+)\](.*)", line.strip())
     if m:
         lrc.append({"t": int(m.group(1)) * 60 + float(m.group(2)), "text": m.group(3).strip()})
@@ -177,7 +179,7 @@ for i, L in enumerate(lrc):
             line += f" <{int(at//60):02d}:{at%60:05.2f}>{tk if k == 0 else '~'}"
             acc += 1
     out.append(line)
-(OUT / "umbrella_enhanced.lrc").write_text("\n".join(out), encoding="utf-8")
+(BASE / 'lyrics' / 'umbrella_enhanced.lrc').write_text("\n".join(out), encoding="utf-8")
 
 summary = {
     "duration_sec": round(dur, 3),
