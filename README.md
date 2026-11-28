@@ -69,6 +69,23 @@ data/    umbrella_structure_final.json      结构表（可直接喂代码）
 lyrics/  umbrella.lrc                       行级歌词（onset 验证通过，中位偏差 0.068s）
          umbrella_enhanced.lrc              逐字歌词（自动派生，需人工抽检）
 scripts/ analyze_umbrella*.py               全部分析脚本
+audio/   Ember Island&Matte - Umbrella.mp3  源音频（320kbps / 285.68s / 10.9 MB）
+```
+
+## 音频文件
+
+源音频已随仓库提供，可直接下载复现全部分析：
+
+[`audio/Ember Island&Matte - Umbrella.mp3`](audio/Ember%20Island%26Matte%20-%20Umbrella.mp3)
+
+- MP3 320kbps / 44.1kHz / 立体声 / 10.9 MB
+- 时长 285.68s（4:45.68）
+- 校验：`ffprobe` 显示 `duration=285.727347`，音频流与本文所有时间码一一对应
+
+直链（raw）：
+
+```
+https://github.com/yht-cdd/umbrella-pv-storyboard/raw/main/audio/Ember%20Island%26Matte%20-%20Umbrella.mp3
 ```
 
 ## 复现
@@ -93,4 +110,4 @@ python scripts/analyze_umbrella_v5.py   # 终版图 + 逐字 LRC 派生
 
 ## 免责
 
-本仓库只包含音频分析数据与方案文本，不含音频文件本身。歌曲版权归原作者及 remix 作者所有。
+仓库内含音频文件，仅用于结构分析验证与学习研究，歌曲版权归原作者 Ember Island、Matte 及原始词曲版权方（Rihanna / Umbrella）所有。请勿用于商业用途或二次分发。
